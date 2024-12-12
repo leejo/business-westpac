@@ -37,6 +37,18 @@ subtype 'PositiveInt'
 	=> message { "The number provided, $_, was not positive" }
 ;
 
+subtype 'PositiveNum'
+	=> as 'Num'
+	=> where { $_ > 0 }
+	=> message { "The number provided, $_, was not positive" }
+;
+
+subtype 'BSBNumber'
+    => as 'Str',
+    => where { $_ =~ /^\d{3}-\d{3}$/ }
+	=> message { "The BSB provided, $_, does not match \\d{3}-\\d{3}" }
+;
+
 sub add_max_string_attribute (
     $package,
     $name_spec,

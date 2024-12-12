@@ -3,11 +3,9 @@ package Business::Westpac::PaymentsPlus::Australian::Payment::Import::Invoice;
 use feature qw/ signatures /;
 
 use Moose;
-use Types::Standard qw/ Enum /;
 with 'Business::Westpac::Role::CSV';
 no warnings qw/ experimental::signatures /;
 
-use Carp qw/ croak /;
 use Business::Westpac::Types qw/
     add_max_string_attribute
 /;
@@ -99,6 +97,5 @@ sub to_csv ( $self ) {
 
     return @csv_str;
 }
-
 
 __PACKAGE__->meta->make_immutable;
