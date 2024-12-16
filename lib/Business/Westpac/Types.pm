@@ -60,7 +60,8 @@ sub add_max_string_attribute (
     subtype $subtype_name
         => as 'Maybe[Str]'
         => where {
-            length( $_ ) <= $max_length
+            ! defined( $_ )
+            or length( $_ ) <= $max_length
         }
         => message {
             "The string provided for $attr_name"
