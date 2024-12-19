@@ -57,13 +57,14 @@ subtest 'int type constraints' => sub {
 subtest '->remittance_delivery_type requirements' => sub {
 
     throws_ok(
-        sub { $class->new( remittance_delivery_type => $_ ) },
+        sub { $class->new( payee_name => 'foo', remittance_delivery_type => $_ ) },
         qr/street_1 is required when/,
         "$_ requires street_1",
     ) for qw/ POST POST_OS POST_MULTI /;
 
     throws_ok(
         sub { $class->new(
+            payee_name => 'foo',
             street_1 => 'foo',
             remittance_delivery_type => $_
         ) },
@@ -73,6 +74,7 @@ subtest '->remittance_delivery_type requirements' => sub {
 
     throws_ok(
         sub { $class->new(
+            payee_name => 'foo',
             street_1 => 'foo', city => 'bar',
             remittance_delivery_type => $_
         ) },
@@ -82,6 +84,7 @@ subtest '->remittance_delivery_type requirements' => sub {
 
     throws_ok(
         sub { $class->new(
+            payee_name => 'foo',
             street_1 => 'foo', city => 'bar', state => 'NSW',
             remittance_delivery_type => $_
         ) },
@@ -91,6 +94,7 @@ subtest '->remittance_delivery_type requirements' => sub {
 
     throws_ok(
         sub { $class->new(
+            payee_name => 'foo',
             remittance_delivery_type => 'FAX',
         ) },
         qr/fax is required when/,
@@ -99,6 +103,7 @@ subtest '->remittance_delivery_type requirements' => sub {
 
     throws_ok(
         sub { $class->new(
+            payee_name => 'foo',
             remittance_delivery_type => 'EMAIL',
         ) },
         qr/email is required when/,

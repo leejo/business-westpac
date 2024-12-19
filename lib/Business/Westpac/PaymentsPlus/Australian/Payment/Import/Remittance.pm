@@ -1,5 +1,36 @@
 package Business::Westpac::PaymentsPlus::Australian::Payment::Import::Remittance;
 
+=head1 NAME
+
+Business::Westpac::PaymentsPlus::Australian::Payment::Import::Remittance
+
+=head1 SYNOPSIS
+
+    use Business::Westpac::PaymentsPlus::Australian::Payment::Import::Remittance;
+    my $Remittance = Business::Westpac::PaymentsPlus::Australian::Payment::Import::Remittance->new(
+        remittance_delivery_type => 'EMAIL',
+        payee_name => 'Payee 01',
+        addressee_name => 'Addressee 01',
+        street_1 => 'Level 1',
+        street_2 => 'Wallsend Plaza',
+        city => 'Wallsend',
+        state => 'NSW',
+        post_code => '2287',
+        country => 'AU',
+        email => 'test@test.com',
+        remittance_layout_code => 1,
+        return_to_address_identifier => 1,
+        pass_through_data => "Some pass through data",
+    );
+
+    my @csv = $Header->to_csv;
+
+=head1 DESCRIPTION
+
+Class for modeling remittance details in the context of Westpac CSV files.
+
+=cut
+
 use feature qw/ signatures /;
 
 use Moose;
@@ -11,6 +42,48 @@ use Carp qw/ croak /;
 use Business::Westpac::Types qw/
     add_max_string_attribute
 /;
+
+=head1 ATTRIBUTES
+
+All attributes are optional, except were stated, and are read only
+
+=over
+
+=item remittance_delivery_type (Enum, required)
+
+One of: POST, POST_RETURN, POST_OS, POST_MULTI, FAX, EMAIL, NONE
+
+=item remittance_layout_code (PositiveInt)
+
+=item payee_name (Str, max 35 chars, required)
+
+=item addressee_name (Str, max 35 chars)
+
+=item street_1 (Str, max 35 chars)
+
+=item street_2 (Str, max 35 chars)
+
+=item street_3 (Str, max 35 chars)
+
+=item city (Str, max 40 chars)
+
+=item state (Str, max 3 chars)
+
+=item post_code (Str, max 9 chars)
+
+=item country (Str, max 2 chars)
+
+=item fax (Str, max 15 chars)
+
+=item email (Str, max 128 chars)
+
+=item return_to_address_identifier (Str, max 1 chars)
+
+=item pass_through_data (Str, max 120 chars)
+
+=back
+
+=cut
 
 sub record_type { 'R' }
 
@@ -36,6 +109,15 @@ has 'remittance_layout_code' => (
 
 foreach my $str_attr (
     'PayeeName[35]',
+) {
+    __PACKAGE__->add_max_string_attribute(
+        $str_attr,
+        is       => 'ro',
+        required => 1,
+    );
+}
+
+foreach my $str_attr (
     'AddresseeName[35]',
     ( map { "Street_" . $_ . "[35]" } 1 .. 3 ),
     'City[40]',
@@ -92,6 +174,19 @@ sub BUILD {
     $rdt eq 'EMAIL' && !$self->_has_email && croak( "email $error" );
 }
 
+=head1 METHODS
+
+=head2 to_csv
+
+Convert the attributes to CSV line(s):
+
+    my @csv = $Header->to_csv;
+
+If pass_through_data has content then the CSV will contain
+multiple lines
+
+=cut
+
 sub to_csv ( $self ) {
 
     my @csv_str = $self->attributes_to_csv(
@@ -124,5 +219,10 @@ sub to_csv ( $self ) {
     return @csv_str;
 }
 
+=head1 SEE ALSO
+
+L<Business::Westpac::Types>
+
+=cut
 
 __PACKAGE__->meta->make_immutable;

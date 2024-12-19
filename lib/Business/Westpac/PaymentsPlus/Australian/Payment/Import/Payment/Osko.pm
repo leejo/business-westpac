@@ -1,5 +1,35 @@
 package Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::Osko;
 
+=head1 NAME
+
+Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::Osko
+
+=head1 SYNOPSIS
+
+    use Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::Osko;
+    my $Osko = Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::Osko->new(
+        debtor_information => 'Debtor Information 01',
+        payment_amount => '100.00',
+        end_to_end_id => 'EndToEndID01',
+        account_identifier => '062000000002',
+        account_scheme_name => 'BBAN',
+        payee_account_name => 'Payee 02',
+        funding_bsb_number => '032-000',
+        funding_account_number => '000007',
+        remittance_information_1 => 'Remittance Information 1',
+        remittance_information_2 => 'Remittance Information 2',
+    );
+
+    my @csv = $Header->to_csv;
+
+=head1 DESCRIPTION
+
+Class for modeling Osko payments in the context of Westpac CSV files.
+
+Extends L<Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment>.
+
+=cut
+
 use feature qw/ signatures /;
 
 use Moose;
@@ -11,6 +41,30 @@ use Business::Westpac::Types qw/
 /;
 
 sub record_type { 'O' }
+
+=head1 ATTRIBUTES
+
+All attributes are optional, except were stated, and are read only
+
+=over
+
+=item debtor_information (Str, max 35 chars)
+
+=item end_to_end_id (Str, max 35 chars)
+
+=item remittance_information_1 (Str, max 140 chars)
+
+=item remittance_information_2 (Str, max 140 chars)
+
+=item account_identifier (Str, max 19 chars, required)
+
+=item account_scheme_name (Str, max 19 chars, required)
+
+=item payee_account_name (Str, max 140 chars, required)
+
+=back
+
+=cut
 
 foreach my $str_attr (
     'DebtorInformation[35]',
@@ -37,6 +91,16 @@ foreach my $str_attr (
     );
 }
 
+=head1 METHODS
+
+=head2 to_csv
+
+Convert the attributes to CSV line(s):
+
+    my @csv = $Osko->to_csv;
+
+=cut
+
 sub to_csv ( $self ) {
 
     return $self->attributes_to_csv(
@@ -56,5 +120,13 @@ sub to_csv ( $self ) {
         /
     );
 }
+
+=head1 SEE ALSO
+
+L<Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment>
+
+L<Business::Westpac::Types>
+
+=cut
 
 __PACKAGE__->meta->make_immutable;

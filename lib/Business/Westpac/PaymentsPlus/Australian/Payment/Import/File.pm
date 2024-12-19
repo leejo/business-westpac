@@ -328,6 +328,8 @@ Business::Westpac::PaymentsPlus::Australian::Payment::Import...
 
 ::Remittance::Only
 
+L<Business::Westpac::Types>
+
 =back
 
 =cut
