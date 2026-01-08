@@ -1,7 +1,7 @@
 # This Makefile is for the Business::Westpac extension to perl.
 #
 # It was generated automatically by MakeMaker version
-# 7.70 (Revision: 77000) from the contents of
+# 7.76 (Revision: 77600) from the contents of
 # Makefile.PL. Don't edit this file, edit Makefile.PL instead.
 #
 #       ANY CHANGES MADE HERE WILL BE LOST!
@@ -28,29 +28,29 @@
 
 # --- MakeMaker const_config section:
 
-# These definitions are from config.sh (via /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/x86_64-linux/Config.pm).
+# These definitions are from config.sh (via /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/darwin-2level/Config.pm).
 # They may have been overridden via Makefile.PL or on the command line.
 AR = ar
 CC = cc
-CCCDLFLAGS = -fPIC
-CCDLFLAGS = -Wl,-E
+CCCDLFLAGS =  
+CCDLFLAGS =  
 CPPRUN = cc  -E
-DLEXT = so
+DLEXT = bundle
 DLSRC = dl_dlopen.xs
 EXE_EXT = 
 FULL_AR = /usr/bin/ar
 LD = cc
-LDDLFLAGS = -shared -O2 -L/usr/local/lib -fstack-protector-strong
-LDFLAGS =  -fstack-protector-strong -L/usr/local/lib
-LIBC = /lib/x86_64-linux-gnu/libc.so.6
+LDDLFLAGS = -bundle -undefined dynamic_lookup -fstack-protector-strong
+LDFLAGS =  -fstack-protector-strong
+LIBC = 
 LIB_EXT = .a
 OBJ_EXT = .o
-OSNAME = linux
-OSVERS = 6.1.0-13-amd64
-RANLIB = :
-SITELIBEXP = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/site_perl/5.38.0
-SITEARCHEXP = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/site_perl/5.38.0/x86_64-linux
-SO = so
+OSNAME = darwin
+OSVERS = 25.0.0
+RANLIB = ranlib
+SITELIBEXP = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/site_perl/5.42.0
+SITEARCHEXP = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/site_perl/5.42.0/darwin-2level
+SO = dylib
 VENDORARCHEXP = 
 VENDORLIBEXP = 
 
@@ -61,11 +61,11 @@ DIRFILESEP = /
 DFSEP = $(DIRFILESEP)
 NAME = Business::Westpac
 NAME_SYM = Business_Westpac
-VERSION = 0.01
+VERSION = 0.02
 VERSION_MACRO = VERSION
-VERSION_SYM = 0_01
+VERSION_SYM = 0_02
 DEFINE_VERSION = -D$(VERSION_MACRO)=\"$(VERSION)\"
-XS_VERSION = 0.01
+XS_VERSION = 0.02
 XS_VERSION_MACRO = XS_VERSION
 XS_DEFINE_VERSION = -D$(XS_VERSION_MACRO)=\"$(XS_VERSION)\"
 INST_ARCHLIB = blib/arch
@@ -74,64 +74,62 @@ INST_BIN = blib/bin
 INST_LIB = blib/lib
 INST_MAN1DIR = blib/man1
 INST_MAN3DIR = blib/man3
-MAN1EXT = 1
-MAN3EXT = 3
+MAN1EXT = 0
+MAN3EXT = 0
 MAN1SECTION = 1
 MAN3SECTION = 3
 INSTALLDIRS = site
 DESTDIR = 
 PREFIX = $(SITEPREFIX)
-PERLPREFIX = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0
-SITEPREFIX = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0
+PERLPREFIX = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0
+SITEPREFIX = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0
 VENDORPREFIX = 
-INSTALLPRIVLIB = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0
+INSTALLPRIVLIB = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0
 DESTINSTALLPRIVLIB = $(DESTDIR)$(INSTALLPRIVLIB)
-INSTALLSITELIB = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/site_perl/5.38.0
+INSTALLSITELIB = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/site_perl/5.42.0
 DESTINSTALLSITELIB = $(DESTDIR)$(INSTALLSITELIB)
 INSTALLVENDORLIB = 
 DESTINSTALLVENDORLIB = $(DESTDIR)$(INSTALLVENDORLIB)
-INSTALLARCHLIB = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/x86_64-linux
+INSTALLARCHLIB = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/darwin-2level
 DESTINSTALLARCHLIB = $(DESTDIR)$(INSTALLARCHLIB)
-INSTALLSITEARCH = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/site_perl/5.38.0/x86_64-linux
+INSTALLSITEARCH = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/site_perl/5.42.0/darwin-2level
 DESTINSTALLSITEARCH = $(DESTDIR)$(INSTALLSITEARCH)
 INSTALLVENDORARCH = 
 DESTINSTALLVENDORARCH = $(DESTDIR)$(INSTALLVENDORARCH)
-INSTALLBIN = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/bin
+INSTALLBIN = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/bin
 DESTINSTALLBIN = $(DESTDIR)$(INSTALLBIN)
-INSTALLSITEBIN = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/bin
+INSTALLSITEBIN = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/bin
 DESTINSTALLSITEBIN = $(DESTDIR)$(INSTALLSITEBIN)
 INSTALLVENDORBIN = 
 DESTINSTALLVENDORBIN = $(DESTDIR)$(INSTALLVENDORBIN)
-INSTALLSCRIPT = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/bin
+INSTALLSCRIPT = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/bin
 DESTINSTALLSCRIPT = $(DESTDIR)$(INSTALLSCRIPT)
-INSTALLSITESCRIPT = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/bin
+INSTALLSITESCRIPT = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/bin
 DESTINSTALLSITESCRIPT = $(DESTDIR)$(INSTALLSITESCRIPT)
 INSTALLVENDORSCRIPT = 
 DESTINSTALLVENDORSCRIPT = $(DESTDIR)$(INSTALLVENDORSCRIPT)
-INSTALLMAN1DIR = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/man/man1
+INSTALLMAN1DIR = none
 DESTINSTALLMAN1DIR = $(DESTDIR)$(INSTALLMAN1DIR)
-INSTALLSITEMAN1DIR = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/man/man1
+INSTALLSITEMAN1DIR = $(INSTALLMAN1DIR)
 DESTINSTALLSITEMAN1DIR = $(DESTDIR)$(INSTALLSITEMAN1DIR)
 INSTALLVENDORMAN1DIR = 
 DESTINSTALLVENDORMAN1DIR = $(DESTDIR)$(INSTALLVENDORMAN1DIR)
-INSTALLMAN3DIR = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/man/man3
+INSTALLMAN3DIR = none
 DESTINSTALLMAN3DIR = $(DESTDIR)$(INSTALLMAN3DIR)
-INSTALLSITEMAN3DIR = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/man/man3
+INSTALLSITEMAN3DIR = $(INSTALLMAN3DIR)
 DESTINSTALLSITEMAN3DIR = $(DESTDIR)$(INSTALLSITEMAN3DIR)
 INSTALLVENDORMAN3DIR = 
 DESTINSTALLVENDORMAN3DIR = $(DESTDIR)$(INSTALLVENDORMAN3DIR)
-PERL_LIB = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0
-PERL_ARCHLIB = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/x86_64-linux
-PERL_ARCHLIBDEP = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/x86_64-linux
+PERL_LIB = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0
+PERL_ARCHLIB = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/darwin-2level
 LIBPERL_A = libperl.a
 FIRST_MAKEFILE = Makefile
 MAKEFILE_OLD = Makefile.old
 MAKE_APERL_FILE = Makefile.aperl
 PERLMAINCC = $(CC)
-PERL_INC = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/x86_64-linux/CORE
-PERL_INCDEP = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/x86_64-linux/CORE
-PERL = "/home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/bin/perl"
-FULLPERL = "/home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/bin/perl"
+PERL_INC = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/darwin-2level/CORE
+PERL = "/Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/bin/perl"
+FULLPERL = "/Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/bin/perl"
 ABSPERL = $(PERL)
 PERLRUN = $(PERL)
 FULLPERLRUN = $(FULLPERL)
@@ -144,9 +142,9 @@ PERM_DIR = 755
 PERM_RW = 644
 PERM_RWX = 755
 
-MAKEMAKER   = /home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/ExtUtils/MakeMaker.pm
-MM_VERSION  = 7.70
-MM_REVISION = 77000
+MAKEMAKER   = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/ExtUtils/MakeMaker.pm
+MM_VERSION  = 7.76
+MM_REVISION = 77600
 
 # FULLEXT = Pathname for extension directory (eg Foo/Bar/Oracle).
 # BASEEXT = Basename part of FULLEXT. May be just equal FULLEXT. (eg Oracle)
@@ -169,25 +167,7 @@ C_FILES  =
 O_FILES  = 
 H_FILES  = 
 MAN1PODS = 
-MAN3PODS = lib/Business/Westpac.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/File.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/FileHeader.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Invoice.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/BPAY.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/Cheque.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/EFT.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/OTT.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/Osko.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/RealTime.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/RemittanceOnly.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Remittance.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Trailer.pm \
-	lib/Business/Westpac/Role/CSV.pm \
-	lib/Business/Westpac/Types.pm
-
-# Where is the Config information that we are using/depend on
-CONFIGDEP = $(PERL_ARCHLIBDEP)$(DFSEP)Config.pm $(PERL_INCDEP)$(DFSEP)config.h
+MAN3PODS = 
 
 # Where to build things
 INST_LIBDIR      = $(INST_LIB)/Business
@@ -203,7 +183,6 @@ INST_BOOT        =
 # Extra linker info
 EXPORT_LIST        = 
 PERL_ARCHIVE       = 
-PERL_ARCHIVEDEP    = 
 PERL_ARCHIVE_AFTER = 
 
 
@@ -223,10 +202,19 @@ TO_INST_PM = lib/Business/Westpac.pm \
 	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Trailer.pm \
 	lib/Business/Westpac/Role/CSV.pm \
 	lib/Business/Westpac/Types.pm
+PERL_ARCHLIBDEP = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/darwin-2level
+PERL_INCDEP = /Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/darwin-2level/CORE
+
+
+# Dependencies info
+PERL_ARCHIVEDEP    = 
+
+# Where is the Config information that we are using/depend on
+CONFIGDEP = $(PERL_ARCHLIBDEP)$(DFSEP)Config.pm $(PERL_INCDEP)$(DFSEP)config.h
 
 
 # --- MakeMaker platform_constants section:
-MM_Unix_VERSION = 7.70
+MM_Unix_VERSION = 7.76
 PERL_MALLOC_DEF = -DPERL_EXTMALLOC_DEF -Dmalloc=Perl_malloc -Dfree=Perl_mfree -Drealloc=Perl_realloc -Dcalloc=Perl_calloc
 
 
@@ -277,7 +265,7 @@ makemakerdflt : all
 
 
 # --- MakeMaker dist section:
-TAR = tar
+TAR = COPY_EXTENDED_ATTRIBUTES_DISABLE=1 COPYFILE_DISABLE=1 tar
 TARFLAGS = cvf
 ZIP = zip
 ZIPFLAGS = -r
@@ -292,7 +280,7 @@ RCS_LABEL = rcs -Nv$(VERSION_SYM): -q
 DIST_CP = best
 DIST_DEFAULT = tardist
 DISTNAME = Business-Westpac
-DISTVNAME = Business-Westpac-0.01
+DISTVNAME = Business-Westpac-0.02
 
 
 # --- MakeMaker macro section:
@@ -445,40 +433,8 @@ POD2MAN_EXE = $(PERLRUN) "-MExtUtils::Command::MM" -e pod2man "--"
 POD2MAN = $(POD2MAN_EXE)
 
 
-manifypods : pure_all config  \
-	lib/Business/Westpac.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/File.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/FileHeader.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Invoice.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/BPAY.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/Cheque.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/EFT.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/OTT.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/Osko.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/RealTime.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/RemittanceOnly.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Remittance.pm \
-	lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Trailer.pm \
-	lib/Business/Westpac/Role/CSV.pm \
-	lib/Business/Westpac/Types.pm
-	$(NOECHO) $(POD2MAN) --section=$(MAN3SECTION) --perm_rw=$(PERM_RW) -u \
-	  lib/Business/Westpac.pm $(INST_MAN3DIR)/Business::Westpac.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/File.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::File.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/FileHeader.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::FileHeader.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Invoice.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Invoice.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/BPAY.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::BPAY.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/Cheque.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::Cheque.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/EFT.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::EFT.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/OTT.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::OTT.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/Osko.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::Osko.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/RealTime.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::RealTime.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Payment/RemittanceOnly.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Payment::RemittanceOnly.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Remittance.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Remittance.$(MAN3EXT) \
-	  lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/Trailer.pm $(INST_MAN3DIR)/Business::Westpac::PaymentsPlus::Australian::Payment::Import::Trailer.$(MAN3EXT) \
-	  lib/Business/Westpac/Role/CSV.pm $(INST_MAN3DIR)/Business::Westpac::Role::CSV.$(MAN3EXT) \
-	  lib/Business/Westpac/Types.pm $(INST_MAN3DIR)/Business::Westpac::Types.$(MAN3EXT) 
+manifypods : pure_all config 
+	$(NOECHO) $(NOOP)
 
 
 
@@ -555,7 +511,7 @@ metafile : create_distdir
 	$(NOECHO) $(ECHO) 'configure_requires:' >> META_new.yml
 	$(NOECHO) $(ECHO) '  ExtUtils::MakeMaker: '\''0'\''' >> META_new.yml
 	$(NOECHO) $(ECHO) 'dynamic_config: 1' >> META_new.yml
-	$(NOECHO) $(ECHO) 'generated_by: '\''ExtUtils::MakeMaker version 7.70, CPAN::Meta::Converter version 2.150010'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'generated_by: '\''ExtUtils::MakeMaker version 7.76, CPAN::Meta::Converter version 2.150010'\''' >> META_new.yml
 	$(NOECHO) $(ECHO) 'license: perl' >> META_new.yml
 	$(NOECHO) $(ECHO) 'meta-spec:' >> META_new.yml
 	$(NOECHO) $(ECHO) '  url: http://module-build.sourceforge.net/META-spec-v1.4.html' >> META_new.yml
@@ -582,8 +538,8 @@ metafile : create_distdir
 	$(NOECHO) $(ECHO) '  homepage: https://metacpan.org/module/Business::Westpac' >> META_new.yml
 	$(NOECHO) $(ECHO) '  license: http://dev.perl.org/licenses/' >> META_new.yml
 	$(NOECHO) $(ECHO) '  repository: https://github.com/Humanstate/business-westpac' >> META_new.yml
-	$(NOECHO) $(ECHO) 'version: '\''0.01'\''' >> META_new.yml
-	$(NOECHO) $(ECHO) 'x_serialization_backend: '\''CPAN::Meta::YAML version 0.018'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'version: '\''0.02'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'x_serialization_backend: '\''CPAN::Meta::YAML version 0.020'\''' >> META_new.yml
 	-$(NOECHO) $(MV) META_new.yml $(DISTVNAME)/META.yml
 	$(NOECHO) $(ECHO) Generating META.json
 	$(NOECHO) $(ECHO) '{' > META_new.json
@@ -592,7 +548,7 @@ metafile : create_distdir
 	$(NOECHO) $(ECHO) '      "Lee Johnson <leejo@cpan.org>"' >> META_new.json
 	$(NOECHO) $(ECHO) '   ],' >> META_new.json
 	$(NOECHO) $(ECHO) '   "dynamic_config" : 1,' >> META_new.json
-	$(NOECHO) $(ECHO) '   "generated_by" : "ExtUtils::MakeMaker version 7.70, CPAN::Meta::Converter version 2.150010",' >> META_new.json
+	$(NOECHO) $(ECHO) '   "generated_by" : "ExtUtils::MakeMaker version 7.76, CPAN::Meta::Converter version 2.150010",' >> META_new.json
 	$(NOECHO) $(ECHO) '   "license" : [' >> META_new.json
 	$(NOECHO) $(ECHO) '      "perl_5"' >> META_new.json
 	$(NOECHO) $(ECHO) '   ],' >> META_new.json
@@ -648,7 +604,7 @@ metafile : create_distdir
 	$(NOECHO) $(ECHO) '         "url" : "https://github.com/Humanstate/business-westpac"' >> META_new.json
 	$(NOECHO) $(ECHO) '      }' >> META_new.json
 	$(NOECHO) $(ECHO) '   },' >> META_new.json
-	$(NOECHO) $(ECHO) '   "version" : "0.01",' >> META_new.json
+	$(NOECHO) $(ECHO) '   "version" : "0.02",' >> META_new.json
 	$(NOECHO) $(ECHO) '   "x_serialization_backend" : "JSON::PP version 4.16"' >> META_new.json
 	$(NOECHO) $(ECHO) '}' >> META_new.json
 	-$(NOECHO) $(MV) META_new.json $(DISTVNAME)/META.json
@@ -906,8 +862,8 @@ $(FIRST_MAKEFILE) : Makefile.PL $(CONFIGDEP)
 
 # --- MakeMaker makeaperl section ---
 MAP_TARGET    = perl
-FULLPERL      = "/home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/bin/perl"
-MAP_PERLINC   = "-Iblib/arch" "-Iblib/lib" "-I/home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0/x86_64-linux" "-I/home/leejohnson/perl5/perlbrew/perls/perl-5.38.0/lib/5.38.0"
+FULLPERL      = "/Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/bin/perl"
+MAP_PERLINC   = "-Iblib/arch" "-Iblib/lib" "-I/Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0/darwin-2level" "-I/Users/leejohnson/perl5/perlbrew/perls/perl-5.42.0/lib/5.42.0"
 
 $(MAP_TARGET) :: $(MAKE_APERL_FILE)
 	$(MAKE) $(USEMAKEFILE) $(MAKE_APERL_FILE) $@
@@ -958,7 +914,7 @@ testdb_static :: static pure_all
 # --- MakeMaker ppd section:
 # Creates a PPD (Perl Package Description) for a binary distribution.
 ppd :
-	$(NOECHO) $(ECHO) '<SOFTPKG NAME="Business-Westpac" VERSION="0.01">' > Business-Westpac.ppd
+	$(NOECHO) $(ECHO) '<SOFTPKG NAME="Business-Westpac" VERSION="0.02">' > Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '    <ABSTRACT></ABSTRACT>' >> Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '    <AUTHOR>Lee Johnson &lt;leejo@cpan.org&gt;</AUTHOR>' >> Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '    <IMPLEMENTATION>' >> Business-Westpac.ppd
@@ -973,7 +929,7 @@ ppd :
 	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Moose::Util::TypeConstraints" VERSION="2.2012" />' >> Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Text::CSV" VERSION="2" />' >> Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Types::Standard" VERSION="2.006" />' >> Business-Westpac.ppd
-	$(NOECHO) $(ECHO) '        <ARCHITECTURE NAME="x86_64-linux-5.38" />' >> Business-Westpac.ppd
+	$(NOECHO) $(ECHO) '        <ARCHITECTURE NAME="darwin-2level-5.42" />' >> Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '        <CODEBASE HREF="" />' >> Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '    </IMPLEMENTATION>' >> Business-Westpac.ppd
 	$(NOECHO) $(ECHO) '</SOFTPKG>' >> Business-Westpac.ppd
@@ -982,7 +938,11 @@ ppd :
 # --- MakeMaker pm_to_blib section:
 
 pm_to_blib : $(FIRST_MAKEFILE) $(TO_INST_PM)
-	$(NOECHO) $(ABSPERLRUN) -MExtUtils::Install -e 'pm_to_blib({@ARGV}, '\''$(INST_LIB)/auto'\'', q[$(PM_FILTER)], '\''$(PERM_DIR)'\'')' -- \
+	$(NOECHO) $(ABSPERLRUN) -MExtUtils::Install -e '$$i=0; $$n=$$#ARGV; $$i++ until $$i > $$n or $$ARGV[$$i] eq q{--};' \
+	  -e 'die q{Failed to find -- in }.join(q{|},@ARGV) if $$i > $$n;' \
+	  -e '@parts=splice @ARGV,0,$$i+1;' \
+	  -e 'pop @parts; $$filter=join q{ }, map qq{"$$_"}, @parts;' \
+	  -e 'pm_to_blib({@ARGV}, '\''$(INST_LIB)/auto'\'', $$filter, '\''$(PERM_DIR)'\'')' -- $(PM_FILTER) -- \
 	  'lib/Business/Westpac.pm' 'blib/lib/Business/Westpac.pm' \
 	  'lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/File.pm' 'blib/lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/File.pm' \
 	  'lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/FileHeader.pm' 'blib/lib/Business/Westpac/PaymentsPlus/Australian/Payment/Import/FileHeader.pm' \
@@ -1006,6 +966,12 @@ pm_to_blib : $(FIRST_MAKEFILE) $(TO_INST_PM)
 
 # here so even if top_targets is overridden, these will still be defined
 # gmake will silently still work if any are .PHONY-ed but nmake won't
+
+test_static ::
+	$(NOECHO) $(NOOP)
+
+test_dynamic ::
+	$(NOECHO) $(NOOP)
 
 static ::
 	$(NOECHO) $(NOOP)
