@@ -31,8 +31,8 @@ WriteMakefile(
         resources => {
             license    => 'http://dev.perl.org/licenses/',
             homepage   => 'https://metacpan.org/module/Business::Westpac',
-            bugtracker => 'https://github.com/Humanstate/business-westpac/issues',
-            repository => 'https://github.com/Humanstate/business-westpac'
+            bugtracker => 'https://github.com/leejo/business-westpac/issues',
+            repository => 'https://github.com/leejo/business-westpac'
         },
     },
     test => {
